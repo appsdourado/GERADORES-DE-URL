@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de URL • Avaliação Google Premiada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #07090f;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #0f172a;
+      border: 1px solid #f59e0b;
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .marca {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .desc {
+      margin: 0 0 22px 0;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-gerar {
+      background: #fbbf24;
+      color: #07090f;
+    }
+
+    .btn-copiar {
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #fbbf24;
+    }
+
+    .btn-abrir {
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #4ade80;
+    }
+
+    .resultado-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #111827;
+      border: 1px dashed #fbbf24;
+    }
+
+    .resultado-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .url-saida {
+      width: 100%;
+      min-height: 86px;
+      background: #07090f;
+      color: #86efac;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .aviso {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #4ade80;
+      min-height: 18px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="marca">Módulo TV Box • Avaliação Google Premiada</div>
+    <h1>Gerador de URL</h1>
+    <p class="desc">Preencha os dados do anunciante para gerar a URL que atualiza o nome, o Place ID do Google, o WhatsApp e os prêmios na tela.</p>
+
+    <div id="painel-gerador">
+      <div class="grid">
+        <div class="campo full">
+          <label for="url_base">URL do Blog no Blogger</label>
+          <input type="text" id="url_base" name="url_base" value="https://premiacoesavaliacaopremiada.blogspot.com" />
+        </div>
+
+        <div class="campo">
+          <label for="cliente">Nome do Cliente / Loja</label>
+          <input type="text" id="cliente" name="cliente" value="Solo Material de Construção" />
+        </div>
+
+        <div class="campo">
+          <label for="place_id">Place ID do Google</label>
+          <input type="text" id="place_id" name="place_id" value="ChIJExemploPlaceID" />
+        </div>
+
+        <div class="campo">
+          <label for="fone">WhatsApp (com DDI e DDD)</label>
+          <input type="text" id="fone" name="fone" value="5527999999999" />
+        </div>
+
+        <div class="campo">
+          <label for="premio">Prêmios (separe por barra /)</label>
+          <input type="text" id="premio" name="premio" value="Vale-Compras ou Brinde Exclusivo / 10% de Desconto na Próxima Compra / Participação em Sorteio Especial da Loja" />
+        </div>
+
+        <div class="campo full">
+          <label for="titulo">Título Principal</label>
+          <input type="text" id="titulo" name="titulo" value="Avaliou no Google, Concorreu!" />
+        </div>
+
+        <div class="campo full">
+          <label for="subtitulo">Subtítulo / Chamada</label>
+          <textarea id="subtitulo" name="subtitulo">Aponte a câmera para o 1º QR Code, avalie no Google e envie o comprovante no 2º QR Code para participar!</textarea>
+        </div>
+
+        <div class="campo full">
+          <label for="passos">Passo a Passo</label>
+          <input type="text" id="passos" name="passos" value="1. Escaneie o QR Code Google e avalie • 2. Escaneie o QR Code WhatsApp e envie o comprovante." />
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="btn-gerar" class="btn-gerar">Gerar URL</button>
+        <button type="button" id="btn-copiar" class="btn-copiar">Copiar URL</button>
+        <button type="button" id="btn-abrir" class="btn-abrir">Abrir em Nova Aba</button>
+      </div>
+    </div>
+
+    <div class="resultado-box">
+      <div class="resultado-label">URL Gerada</div>
+      <textarea id="url-gerada" class="url-saida"></textarea>
+      <div id="aviso" class="aviso"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var saida = document.getElementById('url-gerada');
+      var aviso = document.getElementById('aviso');
+      var btnGerar = document.getElementById('btn-gerar');
+      var btnCopiar = document.getElementById('btn-copiar');
+      var btnAbrir = document.getElementById('btn-abrir');
+
+      function montarUrl() {
+        var base = document.getElementById('url_base').value.trim();
+        if (!base) {
+          base = 'https://premiacoesavaliacaopremiada.blogspot.com/';
+        }
+        if (base.indexOf('http://') !== 0 && base.indexOf('https://') !== 0) {
+          base = 'https://' + base;
+        }
+
+        var campos = ['cliente', 'place_id', 'fone', 'premio', 'titulo', 'subtitulo', 'passos'];
+        var partes = [];
+
+        for (var i = 0; i < campos.length; i++) {
+          var nome = campos[i];
+          var el = document.getElementById(nome);
+          var valor = el ? el.value.trim() : '';
+          if (valor) {
+            partes.push(encodeURIComponent(nome) + '=' + encodeURIComponent(valor));
+          }
+        }
+
+        var sep = base.indexOf('?') === -1 ? '?' : '&';
+        var finalUrl = partes.length > 0 ? (base + sep + partes.join('&')) : base;
+        if (saida) {
+          saida.value = finalUrl;
+        }
+        if (aviso) {
+          aviso.textContent = 'URL gerada com sucesso!';
+        }
+        return finalUrl;
+      }
+
+      if (btnGerar) {
+        btnGerar.addEventListener('click', function () {
+          montarUrl();
+        });
+      }
+
+      if (btnCopiar) {
+        btnCopiar.addEventListener('click', function () {
+          var texto = (saida && saida.value) ? saida.value : montarUrl();
+          if (!texto) {
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(function () {
+              if (aviso) {
+                aviso.textContent = 'URL copiada para a área de transferência!';
+              }
+            }).catch(function () {
+              saida.focus();
+              saida.select();
+              document.execCommand('copy');
+              if (aviso) {
+                aviso.textContent = 'URL copiada!';
+              }
+            });
+          } else {
+            saida.focus();
+            saida.select();
+            document.execCommand('copy');
+            if (aviso) {
+              aviso.textContent = 'URL copiada!';
+            }
+          }
+        });
+      }
+
+      if (btnAbrir) {
+        btnAbrir.addEventListener('click', function () {
+          var texto = (saida && saida.value) ? saida.value : montarUrl();
+          if (texto) {
+            window.open(texto, '_blank', 'noopener,noreferrer');
+          }
+        });
+      }
+
+      var inputs = document.querySelectorAll('#painel-gerador input, #painel-gerador textarea');
+      for (var k = 0; k < inputs.length; k++) {
+        inputs[k].addEventListener('input', montarUrl);
+      }
+
+      montarUrl();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de URL • Contagem Regressiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #1e1438 0%, #0d081a 55%, #05030b 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .container-gerador {
+            width: 100%;
+            max-width: 920px;
+            background: linear-gradient(140deg, rgba(34, 18, 66, 0.92) 0%, rgba(11, 6, 22, 0.98) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 28px;
+            padding: 36px 42px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(139, 92, 246, 0.14);
+            backdrop-filter: blur(20px);
+        }
+
+        .topo {
+            border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #c4b5fd;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .subtitulo {
+            font-size: 0.92rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 20px;
+        }
+
+        .col-full {
+            grid-column: 1 / -1;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #ddd6fe;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(11, 6, 22, 0.85);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #475569;
+            font-weight: 400;
+        }
+
+        input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.16);
+        }
+
+        .bloco-resultado {
+            margin-top: 26px;
+            background: rgba(11, 6, 22, 0.92);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 18px;
+            padding: 18px 20px;
+        }
+
+        .resultado-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .resultado-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #c4b5fd;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .url-saida {
+            width: 100%;
+            min-height: 74px;
+            background: rgba(34, 18, 66, 0.45);
+            border: 1px solid rgba(167, 139, 250, 0.22);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ede9fe;
+            font-family: monospace;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.15s, opacity 0.2s, background 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copiar {
+            background: #a78bfa;
+            color: #0b0616;
+        }
+
+        .btn-copiar:hover {
+            background: #c4b5fd;
+        }
+
+        .btn-testar {
+            background: rgba(167, 139, 250, 0.16);
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            color: #ede9fe;
+        }
+
+        .btn-testar:hover {
+            background: rgba(167, 139, 250, 0.26);
+        }
+
+        .btn-limpar {
+            background: rgba(148, 163, 184, 0.14);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            margin-left: auto;
+        }
+
+        .btn-limpar:hover {
+            background: rgba(148, 163, 184, 0.24);
+        }
+
+        .feedback-copia {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .feedback-copia.visivel {
+            opacity: 1;
+        }
+
+        @media (max-width: 720px) {
+            .container-gerador {
+                padding: 24px 20px;
+            }
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+            .btn-limpar {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-gerador">
+        <div class="topo">
+            <div class="tag">Mídia Indoor • Configurador Rápido</div>
+            <h1>Gerador de URL • Contagem Regressiva</h1>
+            <p class="subtitulo">Configure eventos, lançamentos ou feriados para o cliente via URL sem alterar o código XML no Blogger.</p>
+        </div>
+
+        <form id="form-gerador" class="grid-form" onsubmit="return false;">
+            <div class="campo col-full">
+                <label for="baseUrl">URL Base da Página no Blogger</label>
+                <input type="url" id="baseUrl" value="https://SEU-BLOG.blogspot.com/p/contagem-regressiva.html" placeholder="https://seublog.blogspot.com/p/contagem-regressiva.html" />
+            </div>
+
+            <div class="campo">
+                <label for="local">Nome do Cliente / Local (local)</label>
+                <input type="text" id="local" placeholder="Ex: Shopping &amp; Eventos Norte" />
+            </div>
+
+            <div class="campo">
+                <label for="badge">Tipo / Selo do Evento (badge)</label>
+                <input type="text" id="badge" placeholder="Ex: Lançamento • Feriado • Evento" />
+            </div>
+
+            <div class="campo">
+                <label for="evento">Nome do Evento / Lançamento (evento)</label>
+                <input type="text" id="evento" placeholder="Ex: Grande Inauguração / Virada" />
+            </div>
+
+            <div class="campo">
+                <label for="data">Data e Hora Alvo (data)</label>
+                <input type="text" id="data" placeholder="Ex: 2026-12-31T23:59:59 ou 31/12/2026" />
+            </div>
+
+            <div class="campo col-full">
+                <label for="desc">Descrição Curta do Evento (desc)</label>
+                <input type="text" id="desc" placeholder="Ex: Prepare-se para a programação especial e novidades." />
+            </div>
+
+            <div class="campo col-full">
+                <label for="rodape">Texto do Rodapé (rodape)</label>
+                <input type="text" id="rodape" placeholder="Ex: Contagem em tempo real" />
+            </div>
+        </form>
+
+        <div class="bloco-resultado">
+            <div class="resultado-header">
+                <span class="resultado-label">URL Pronta para o Player</span>
+                <span class="feedback-copia" id="feedback-copia">URL copiada para a área de transferência!</span>
+            </div>
+            <textarea id="url-saida" class="url-saida" readonly="readonly"></textarea>
+            <div class="acoes">
+                <button type="button" class="btn-copiar" onclick="copiarUrl()">Copiar URL</button>
+                <button type="button" class="btn-testar" onclick="abrirTeste()">Abrir em Nova Aba</button>
+                <button type="button" class="btn-limpar" onclick="limparCampos()">Limpar Campos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_BASE_URL = 'indoor_gerador_contagem_base_url_v1';
+        const camposIds = ['local', 'badge', 'evento', 'data', 'desc', 'rodape'];
+
+        function carregarBaseUrlSalva() {
+            try {
+                const salva = localStorage.getItem(STORAGE_BASE_URL);
+                if (salva) {
+                    document.getElementById('baseUrl').value = salva;
+                }
+            } catch (e) {}
+        }
+
+        function atualizarUrl() {
+            const baseInput = document.getElementById('baseUrl').value.trim();
+            const baseLimpa = (baseInput || 'https://SEU-BLOG.blogspot.com/p/contagem-regressiva.html').split('?')[0];
+
+            try {
+                if (baseInput) localStorage.setItem(STORAGE_BASE_URL, baseLimpa);
+            } catch (e) {}
+
+            const queryParts = [];
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = el.value.trim();
+                if (val !== '') {
+                    queryParts.push(encodeURIComponent(id) + '=' + encodeURIComponent(val));
+                }
+            });
+
+            const urlFinal = queryParts.length > 0
+                ? baseLimpa + '?' + queryParts.join('&')
+                : baseLimpa;
+
+            document.getElementById('url-saida').value = urlFinal;
+        }
+
+        function copiarUrl() {
+            const textarea = document.getElementById('url-saida');
+            const feedback = document.getElementById('feedback-copia');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textarea.value).then(mostrarFeedback).catch(function() {
+                    document.execCommand('copy');
+                    mostrarFeedback();
+                });
+            } else {
+                document.execCommand('copy');
+                mostrarFeedback();
+            }
+
+            function mostrarFeedback() {
+                feedback.classList.add('visivel');
+                setTimeout(function() {
+                    feedback.classList.remove('visivel');
+                }, 2500);
+            }
+        }
+
+        function abrirTeste() {
+            const url = document.getElementById('url-saida').value.trim();
+            if (url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function limparCampos() {
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            atualizarUrl();
+        }
+
+        document.getElementById('baseUrl').addEventListener('input', atualizarUrl);
+        camposIds.forEach(function(id) {
+            document.getElementById(id).addEventListener('input', atualizarUrl);
+        });
+
+        carregarBaseUrlSalva();
+        atualizarUrl();
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de URL • Tabela de Preço &amp; Cardápio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #361909 0%, #190c04 55%, #0c0502 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .container-gerador {
+            width: 100%;
+            max-width: 940px;
+            background: linear-gradient(140deg, rgba(54, 25, 9, 0.92) 0%, rgba(18, 8, 2, 0.98) 100%);
+            border: 1px solid rgba(251, 146, 60, 0.36);
+            border-radius: 28px;
+            padding: 36px 42px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(249, 115, 22, 0.14);
+            backdrop-filter: blur(20px);
+        }
+
+        .topo {
+            border-bottom: 1px solid rgba(251, 146, 60, 0.22);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #fb923c;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .subtitulo {
+            font-size: 0.92rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .montador-item {
+            background: rgba(18, 8, 2, 0.72);
+            border: 1px solid rgba(251, 146, 60, 0.25);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .montador-titulo {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #fdba74;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .linha-montador {
+            display: grid;
+            grid-template-columns: 1.2fr 1.5fr 0.8fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 20px;
+        }
+
+        .col-full {
+            grid-column: 1 / -1;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #fed7aa;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        input, textarea.campo-itens {
+            width: 100%;
+            background: rgba(14, 6, 2, 0.85);
+            border: 1px solid rgba(251, 146, 60, 0.32);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea.campo-itens {
+            min-height: 92px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        input::placeholder, textarea.campo-itens::placeholder {
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        input:focus, textarea.campo-itens:focus {
+            border-color: #fb923c;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.16);
+        }
+
+        .bloco-resultado {
+            margin-top: 26px;
+            background: rgba(14, 6, 2, 0.92);
+            border: 1px solid rgba(251, 146, 60, 0.36);
+            border-radius: 18px;
+            padding: 18px 20px;
+        }
+
+        .resultado-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .resultado-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #fb923c;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .url-saida {
+            width: 100%;
+            min-height: 78px;
+            background: rgba(54, 25, 9, 0.45);
+            border: 1px solid rgba(251, 146, 60, 0.22);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ffedd5;
+            font-family: monospace;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.15s, opacity 0.2s, background 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-add {
+            background: rgba(251, 146, 60, 0.22);
+            border: 1px solid rgba(251, 146, 60, 0.55);
+            color: #ffedd5;
+            white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            background: rgba(251, 146, 60, 0.34);
+        }
+
+        .btn-copiar {
+            background: #fb923c;
+            color: #140802;
+        }
+
+        .btn-copiar:hover {
+            background: #fdba74;
+        }
+
+        .btn-testar {
+            background: rgba(251, 146, 60, 0.16);
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #ffedd5;
+        }
+
+        .btn-testar:hover {
+            background: rgba(251, 146, 60, 0.26);
+        }
+
+        .btn-limpar {
+            background: rgba(148, 163, 184, 0.14);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            margin-left: auto;
+        }
+
+        .btn-limpar:hover {
+            background: rgba(148, 163, 184, 0.24);
+        }
+
+        .feedback-copia {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .feedback-copia.visivel {
+            opacity: 1;
+        }
+
+        @media (max-width: 780px) {
+            .container-gerador {
+                padding: 24px 20px;
+            }
+            .linha-montador, .grid-form {
+                grid-template-columns: 1fr;
+            }
+            .btn-limpar {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-gerador">
+        <div class="topo">
+            <div class="tag">Mídia Indoor • Configurador Rápido</div>
+            <h1>Gerador de URL • Tabela de Preço &amp; Cardápio</h1>
+            <p class="subtitulo">Monte os itens do cardápio ou tabela de preços e gere a URL personalizada para o cliente no Blogger.</p>
+        </div>
+
+        <div class="montador-item">
+            <span class="montador-titulo">Adicionar Item Rápido à Lista</span>
+            <div class="linha-montador">
+                <input type="text" id="novoNome" placeholder="Ex: Burger Clássico" />
+                <input type="text" id="novoDetalhe" placeholder="Ex: Pão brioche, blend 160g e queijo" />
+                <input type="text" id="novoPreco" placeholder="Ex: R$ 28,90" />
+                <button type="button" class="btn-add" onclick="adicionarItemCardapio()">+ Incluir</button>
+            </div>
+        </div>
+
+        <form id="form-gerador" class="grid-form" onsubmit="return false;">
+            <div class="campo col-full">
+                <label for="baseUrl">URL Base da Página no Blogger</label>
+                <input type="url" id="baseUrl" value="https://SEU-BLOG.blogspot.com/p/cardapio.html" placeholder="https://seublog.blogspot.com/p/cardapio.html" />
+            </div>
+
+            <div class="campo">
+                <label for="local">Nome do Cliente / Local (local)</label>
+                <input type="text" id="local" placeholder="Ex: Cantina &amp; Burger Central" />
+            </div>
+
+            <div class="campo">
+                <label for="badge">Selo / Destaque (badge)</label>
+                <input type="text" id="badge" placeholder="Ex: Cardápio do Dia" />
+            </div>
+
+            <div class="campo">
+                <label for="categoria">Categoria / Seção (categoria)</label>
+                <input type="text" id="categoria" placeholder="Ex: Combos &amp; Especiais" />
+            </div>
+
+            <div class="campo">
+                <label for="rodape">Observação / Rodapé (rodape)</label>
+                <input type="text" id="rodape" placeholder="Ex: Consulte disponibilidade no balcão" />
+            </div>
+
+            <div class="campo col-full">
+                <label for="itens">Itens da Tabela / Cardápio (itens — formato: Nome | Descrição | Preço separados por ";")</label>
+                <textarea id="itens" class="campo-itens" placeholder="Ex: Combo Executivo | Prato principal + bebida | R$ 34,90; Porção Especial | Serve até 3 pessoas | R$ 59,90"></textarea>
+            </div>
+        </form>
+
+        <div class="bloco-resultado">
+            <div class="resultado-header">
+                <span class="resultado-label">URL Pronta para o Player</span>
+                <span class="feedback-copia" id="feedback-copia">URL copiada para a área de transferência!</span>
+            </div>
+            <textarea id="url-saida" class="url-saida" readonly="readonly"></textarea>
+            <div class="acoes">
+                <button type="button" class="btn-copiar" onclick="copiarUrl()">Copiar URL</button>
+                <button type="button" class="btn-testar" onclick="abrirTeste()">Abrir em Nova Aba</button>
+                <button type="button" class="btn-limpar" onclick="limparCampos()">Limpar Campos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_BASE_URL = 'indoor_gerador_cardapio_base_url_v1';
+        const camposIds = ['local', 'badge', 'categoria', 'itens', 'rodape'];
+
+        function carregarBaseUrlSalva() {
+            try {
+                const salva = localStorage.getItem(STORAGE_BASE_URL);
+                if (salva) {
+                    document.getElementById('baseUrl').value = salva;
+                }
+            } catch (e) {}
+        }
+
+        function adicionarItemCardapio() {
+            const nome = document.getElementById('novoNome').value.trim();
+            const detalhe = document.getElementById('novoDetalhe').value.trim();
+            const preco = document.getElementById('novoPreco').value.trim();
+
+            if (!nome && !preco) return;
+
+            const partesItem = [nome || 'Item', detalhe || 'Especialidade da casa', preco || 'Consulte'];
+            const textoItem = partesItem.join(' | ');
+
+            const campoItens = document.getElementById('itens');
+            const atual = campoItens.value.trim();
+            campoItens.value = atual ? atual + '; ' + textoItem : textoItem;
+
+            document.getElementById('novoNome').value = '';
+            document.getElementById('novoDetalhe').value = '';
+            document.getElementById('novoPreco').value = '';
+
+            atualizarUrl();
+        }
+
+        function atualizarUrl() {
+            const baseInput = document.getElementById('baseUrl').value.trim();
+            const baseLimpa = (baseInput || 'https://SEU-BLOG.blogspot.com/p/cardapio.html').split('?')[0];
+
+            try {
+                if (baseInput) localStorage.setItem(STORAGE_BASE_URL, baseLimpa);
+            } catch (e) {}
+
+            const queryParts = [];
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = el.value.trim();
+                if (val !== '') {
+                    queryParts.push(encodeURIComponent(id) + '=' + encodeURIComponent(val));
+                }
+            });
+
+            const urlFinal = queryParts.length > 0
+                ? baseLimpa + '?' + queryParts.join('&')
+                : baseLimpa;
+
+            document.getElementById('url-saida').value = urlFinal;
+        }
+
+        function copiarUrl() {
+            const textarea = document.getElementById('url-saida');
+            const feedback = document.getElementById('feedback-copia');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textarea.value).then(mostrarFeedback).catch(function() {
+                    document.execCommand('copy');
+                    mostrarFeedback();
+                });
+            } else {
+                document.execCommand('copy');
+                mostrarFeedback();
+            }
+
+            function mostrarFeedback() {
+                feedback.classList.add('visivel');
+                setTimeout(function() {
+                    feedback.classList.remove('visivel');
+                }, 2500);
+            }
+        }
+
+        function abrirTeste() {
+            const url = document.getElementById('url-saida').value.trim();
+            if (url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function limparCampos() {
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            atualizarUrl();
+        }
+
+        document.getElementById('baseUrl').addEventListener('input', atualizarUrl);
+        camposIds.forEach(function(id) {
+            document.getElementById(id).addEventListener('input', atualizarUrl);
+        });
+
+        carregarBaseUrlSalva();
+        atualizarUrl();
+    </script>
+</body>
+</html>

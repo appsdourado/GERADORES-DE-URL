@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de URL • Tempo &amp; Clima (3 Dias)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #0c2c44 0%, #061522 55%, #020910 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .container-gerador {
+            width: 100%;
+            max-width: 940px;
+            background: linear-gradient(140deg, rgba(12, 42, 66, 0.92) 0%, rgba(4, 15, 25, 0.98) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 28px;
+            padding: 36px 42px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(14, 165, 233, 0.14);
+            backdrop-filter: blur(20px);
+        }
+
+        .topo {
+            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .subtitulo {
+            font-size: 0.92rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .presets-box {
+            margin-bottom: 20px;
+        }
+
+        .presets-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .presets-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-cidade {
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s, transform 0.12s;
+        }
+
+        .chip-cidade:hover {
+            background: rgba(56, 189, 248, 0.28);
+        }
+
+        .chip-cidade:active {
+            transform: scale(0.97);
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 20px;
+        }
+
+        .col-full {
+            grid-column: 1 / -1;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        input, select {
+            width: 100%;
+            background: rgba(4, 15, 25, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        input:focus, select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        .bloco-resultado {
+            margin-top: 26px;
+            background: rgba(4, 15, 25, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px;
+            padding: 18px 20px;
+        }
+
+        .resultado-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .resultado-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .url-saida {
+            width: 100%;
+            min-height: 74px;
+            background: rgba(12, 42, 66, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #e0f2fe;
+            font-family: monospace;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        button.acao-btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.15s, opacity 0.2s, background 0.2s;
+        }
+
+        button.acao-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copiar {
+            background: #38bdf8;
+            color: #04111c;
+        }
+
+        .btn-copiar:hover {
+            background: #7dd3fc;
+        }
+
+        .btn-testar {
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #e0f2fe;
+        }
+
+        .btn-testar:hover {
+            background: rgba(56, 189, 248, 0.26);
+        }
+
+        .btn-limpar {
+            background: rgba(148, 163, 184, 0.14);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            margin-left: auto;
+        }
+
+        .btn-limpar:hover {
+            background: rgba(148, 163, 184, 0.24);
+        }
+
+        .feedback-copia {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .feedback-copia.visivel {
+            opacity: 1;
+        }
+
+        @media (max-width: 720px) {
+            .container-gerador {
+                padding: 24px 20px;
+            }
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+            .btn-limpar {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-gerador">
+        <div class="topo">
+            <div class="tag">Mídia Indoor • Configurador Rápido</div>
+            <h1>Gerador de URL • Tempo &amp; Clima (3 Dias)</h1>
+            <p class="subtitulo">Use uma cidade fixa em <strong>cidade</strong> ou várias cidades em rotação sem repetição em <strong>cidades</strong> (separadas por ponto e vírgula ";").</p>
+        </div>
+
+        <div class="presets-box">
+            <span class="presets-label">Atalhos Rápidos de Cidades (clique para adicionar à lista de rotação)</span>
+            <div class="presets-lista">
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('São Mateus - ES')">São Mateus - ES</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Vitória - ES')">Vitória - ES</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('São Paulo - SP')">São Paulo - SP</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Rio de Janeiro - RJ')">Rio de Janeiro - RJ</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Belo Horizonte - MG')">Belo Horizonte - MG</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Curitiba - PR')">Curitiba - PR</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Salvador - BA')">Salvador - BA</button>
+                <button type="button" class="chip-cidade" onclick="adicionarCidade('Florianópolis - SC')">Florianópolis - SC</button>
+            </div>
+        </div>
+
+        <form id="form-gerador" class="grid-form" onsubmit="return false;">
+            <div class="campo col-full">
+                <label for="baseUrl">URL Base da Página no Blogger</label>
+                <input type="url" id="baseUrl" value="https://tempoeclimaagora.blogspot.com" placeholder="https://tempoeclimaagora.blogspot.com" />
+            </div>
+
+            <div class="campo">
+                <label for="local">Nome do Cliente / Local (local)</label>
+                <input type="text" id="local" placeholder="Ex: Recepção Hotel Atlântico" />
+            </div>
+
+            <div class="campo">
+                <label for="badge">Selo / Cabeçalho do Painel (badge)</label>
+                <input type="text" id="badge" placeholder="Ex: Previsão 3 Dias • Tempo Real" />
+            </div>
+
+            <div class="campo">
+                <label for="cidade">Cidade Única (cidade — usado se 'cidades' estiver vazio)</label>
+                <input type="text" id="cidade" placeholder="Ex: Vitória - ES" />
+            </div>
+
+            <div class="campo">
+                <label for="unidade">Unidade de Temperatura (unidade)</label>
+                <select id="unidade">
+                    <option value="">Padrão do Módulo (°C)</option>
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                </select>
+            </div>
+
+            <div class="campo col-full">
+                <label for="cidades">Lista de Cidades em Rotação (cidades — separadas por ";")</label>
+                <input type="text" id="cidades" placeholder="Ex: São Mateus - ES; Vitória - ES; São Paulo - SP; Curitiba - PR" />
+            </div>
+        </form>
+
+        <div class="bloco-resultado">
+            <div class="resultado-header">
+                <span class="resultado-label">URL Pronta para o Player</span>
+                <span class="feedback-copia" id="feedback-copia">URL copiada para a área de transferência!</span>
+            </div>
+            <textarea id="url-saida" class="url-saida" readonly="readonly"></textarea>
+            <div class="acoes">
+                <button type="button" class="acao-btn btn-copiar" onclick="copiarUrl()">Copiar URL</button>
+                <button type="button" class="acao-btn btn-testar" onclick="abrirTeste()">Abrir em Nova Aba</button>
+                <button type="button" class="acao-btn btn-limpar" onclick="limparCampos()">Limpar Campos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_BASE_URL = 'indoor_gerador_clima_3dias_base_url_v4';
+        const camposIds = ['local', 'badge', 'cidade', 'cidades', 'unidade'];
+
+        function carregarBaseUrlSalva() {
+            try {
+                const salva = localStorage.getItem(STORAGE_BASE_URL);
+                if (salva) {
+                    document.getElementById('baseUrl').value = salva;
+                }
+            } catch (e) {}
+        }
+
+        function adicionarCidade(nomeCidade) {
+            const inputCidades = document.getElementById('cidades');
+            const atual = inputCidades.value.trim();
+            if (!atual) {
+                inputCidades.value = nomeCidade;
+            } else {
+                const partes = atual.split(';').map(function(p) { return p.trim(); }).filter(Boolean);
+                if (partes.indexOf(nomeCidade) === -1) {
+                    partes.push(nomeCidade);
+                }
+                inputCidades.value = partes.join('; ');
+            }
+            atualizarUrl();
+        }
+
+        function atualizarUrl() {
+            const baseInput = document.getElementById('baseUrl').value.trim();
+            const baseLimpa = (baseInput || 'https://tempoeclimaagora.blogspot.com').split('?')[0];
+
+            try {
+                if (baseInput) localStorage.setItem(STORAGE_BASE_URL, baseLimpa);
+            } catch (e) {}
+
+            const queryParts = [];
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = el.value.trim();
+                if (val !== '') {
+                    queryParts.push(encodeURIComponent(id) + '=' + encodeURIComponent(val));
+                }
+            });
+
+            const urlFinal = queryParts.length > 0
+                ? baseLimpa + '?' + queryParts.join('&')
+                : baseLimpa;
+
+            document.getElementById('url-saida').value = urlFinal;
+        }
+
+        function copiarUrl() {
+            const textarea = document.getElementById('url-saida');
+            const feedback = document.getElementById('feedback-copia');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textarea.value).then(mostrarFeedback).catch(function() {
+                    document.execCommand('copy');
+                    mostrarFeedback();
+                });
+            } else {
+                document.execCommand('copy');
+                mostrarFeedback();
+            }
+
+            function mostrarFeedback() {
+                feedback.classList.add('visivel');
+                setTimeout(function() {
+                    feedback.classList.remove('visivel');
+                }, 2500);
+            }
+        }
+
+        function abrirTeste() {
+            const url = document.getElementById('url-saida').value.trim();
+            if (url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function limparCampos() {
+            camposIds.forEach(function(id) {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            atualizarUrl();
+        }
+
+        document.getElementById('baseUrl').addEventListener('input', atualizarUrl);
+        camposIds.forEach(function(id) {
+            const el = document.getElementById(id);
+            el.addEventListener('input', atualizarUrl);
+            el.addEventListener('change', atualizarUrl);
+        });
+
+        carregarBaseUrlSalva();
+        atualizarUrl();
+    </script>
+</body>
+</html>

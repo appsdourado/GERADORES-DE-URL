@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de URL • Boas-Vindas (5 Cards, Horários &amp; QR Codes)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #092434 0%, #051621 55%, #030d14 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .container-gerador {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(155deg, rgba(11, 31, 45, 0.94) 0%, rgba(5, 17, 26, 0.98) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 26px;
+      padding: 36px 42px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .topo {
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .subtitulo {
+      font-size: 0.94rem;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .secao-bloco {
+      background: rgba(7, 23, 35, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.13);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .secao-titulo {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 14px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 18px;
+    }
+
+    .col-full {
+      grid-column: 1 / -1;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(9, 29, 43, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .bloco-resultado {
+      margin-top: 22px;
+      background: rgba(7, 23, 35, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 20px;
+      padding: 18px 22px;
+    }
+
+    .resultado-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .resultado-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+
+    .url-saida {
+      width: 100%;
+      min-height: 86px;
+      background: rgba(9, 29, 43, 0.75);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #e0f2fe;
+      font-family: monospace;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copiar {
+      background: #38bdf8;
+      color: #04121a;
+    }
+
+    .btn-copiar:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-testar {
+      background: rgba(18, 62, 89, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #f8fafc;
+    }
+
+    .btn-testar:hover {
+      background: rgba(24, 80, 114, 0.95);
+    }
+
+    .btn-limpar {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      margin-left: auto;
+    }
+
+    .btn-limpar:hover {
+      background: rgba(148, 163, 184, 0.24);
+    }
+
+    .feedback-copia {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .feedback-copia.visivel {
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      .container-gerador {
+        padding: 24px 20px;
+      }
+      .grid-form, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .btn-limpar {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-gerador">
+    <div class="topo">
+      <div class="tag">Mídia Indoor • Boas-Vindas (5 Cards)</div>
+      <h1>Gerador de URL • Boas-Vindas, Horários &amp; QR Codes</h1>
+      <p class="subtitulo">Gere a URL com os horários de funcionamento no card de Boas-Vindas, dados do Wi-Fi, Place ID do Google, WhatsApp e Instagram (rotação de 10s).</p>
+    </div>
+
+    <form id="form-gerador" onsubmit="return false;">
+      <div class="secao-bloco">
+        <div class="secao-titulo">1. Identificação do Local &amp; Rodapé</div>
+        <div class="grid-form">
+          <div class="campo col-full">
+            <label for="baseUrl">URL Base da Página no Blogger</label>
+            <input type="url" id="baseUrl" value="https://SEU-BLOG.blogspot.com/p/boas-vindas.html" placeholder="https://seublog.blogspot.com/p/boas-vindas.html" />
+          </div>
+
+          <div class="campo">
+            <label for="local">Título Principal / Local (local)</label>
+            <input type="text" id="local" placeholder="Ex: Espaço &amp; Recepção Central" />
+          </div>
+
+          <div class="campo">
+            <label for="kicker">Subtítulo Superior (kicker)</label>
+            <input type="text" id="kicker" placeholder="Ex: RECEPÇÃO &amp; ATENDIMENTO" />
+          </div>
+
+          <div class="campo col-full">
+            <label for="atendimento">Texto do Rodapé de Atendimento (atendimento)</label>
+            <input type="text" id="atendimento" placeholder="Ex: Fale com nossa equipe na recepção" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">2. Horários de Funcionamento (Card Boas-Vindas)</div>
+        <div class="grid-3">
+          <div class="campo">
+            <label for="segSex">Segunda a Sexta (segSex)</label>
+            <input type="text" id="segSex" placeholder="Ex: 06h00 às 22h00" />
+          </div>
+
+          <div class="campo">
+            <label for="sabado">Sábado (sabado)</label>
+            <input type="text" id="sabado" placeholder="Ex: 08h00 às 14h00" />
+          </div>
+
+          <div class="campo">
+            <label for="domFer">Domingos e Feriados (domFer)</label>
+            <input type="text" id="domFer" placeholder="Ex: 09h00 às 13h00 ou Fechado" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">3. Dados do Card Wi-Fi</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="wifiRede">Nome da Rede Wi-Fi (wifiRede)</label>
+            <input type="text" id="wifiRede" placeholder="Ex: Visitante_Free" />
+          </div>
+
+          <div class="campo">
+            <label for="wifiSenha">Senha de Acesso (wifiSenha)</label>
+            <input type="text" id="wifiSenha" placeholder="Ex: bemvindo2026" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">4. QR Codes (Place ID Google, WhatsApp &amp; Instagram)</div>
+        <div class="grid-form">
+          <div class="campo col-full">
+            <label for="placeId">Place ID do Google (placeId)</label>
+            <input type="text" id="placeId" placeholder="Ex: ChIJN1t_tDeuEmsRUsoyG83frY4" />
+          </div>
+
+          <div class="campo">
+            <label for="whatsapp">Número WhatsApp com DDI+DDD (whatsapp)</label>
+            <input type="text" id="whatsapp" placeholder="Ex: 5527999999999" />
+          </div>
+
+          <div class="campo">
+            <label for="whatsMsg">Mensagem Inicial WhatsApp (whatsMsg)</label>
+            <input type="text" id="whatsMsg" placeholder="Ex: Olá! Vim pelo painel e quero atendimento." />
+          </div>
+
+          <div class="campo col-full">
+            <label for="instagram">Usuário do Instagram (instagram)</label>
+            <input type="text" id="instagram" placeholder="Ex: seuperfil ou @seuperfil" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="bloco-resultado">
+      <div class="resultado-header">
+        <span class="resultado-label">URL Gerada</span>
+        <span class="feedback-copia" id="feedback-copia">URL copiada para a área de transferência!</span>
+      </div>
+      <textarea id="url-saida" class="url-saida" readonly="readonly"></textarea>
+      <div class="acoes">
+        <button type="button" class="btn-copiar" onclick="copiarUrl()">Copiar URL</button>
+        <button type="button" class="btn-testar" onclick="abrirTeste()">Abrir em Nova Aba</button>
+        <button type="button" class="btn-limpar" onclick="limparCampos()">Limpar Campos</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_BASE_URL = 'indoor_gerador_boas_vindas_final_base_url_v1';
+    const camposIds = [
+      'local',
+      'kicker',
+      'atendimento',
+      'segSex',
+      'sabado',
+      'domFer',
+      'wifiRede',
+      'wifiSenha',
+      'placeId',
+      'whatsapp',
+      'whatsMsg',
+      'instagram'
+    ];
+
+    function carregarBaseUrlSalva() {
+      try {
+        const salva = localStorage.getItem(STORAGE_BASE_URL);
+        if (salva) {
+          document.getElementById('baseUrl').value = salva;
+        }
+      } catch (e) {}
+    }
+
+    function atualizarUrl() {
+      const baseInput = document.getElementById('baseUrl').value.trim();
+      const baseLimpa = (baseInput || 'https://SEU-BLOG.blogspot.com/p/boas-vindas.html').split('?')[0];
+
+      try {
+        if (baseInput) localStorage.setItem(STORAGE_BASE_URL, baseLimpa);
+      } catch (e) {}
+
+      const queryParts = [];
+      camposIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let val = el.value.trim();
+        if (id === 'instagram') {
+          val = val.replace(/^@+/, '');
+        }
+        if (val !== '') {
+          queryParts.push(encodeURIComponent(id) + '=' + encodeURIComponent(val));
+        }
+      });
+
+      const urlFinal = queryParts.length > 0
+        ? baseLimpa + '?' + queryParts.join('&')
+        : baseLimpa;
+
+      document.getElementById('url-saida').value = urlFinal;
+    }
+
+    function copiarUrl() {
+      const textarea = document.getElementById('url-saida');
+      const feedback = document.getElementById('feedback-copia');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textarea.value).then(mostrarFeedback).catch(function() {
+          document.execCommand('copy');
+          mostrarFeedback();
+        });
+      } else {
+        document.execCommand('copy');
+        mostrarFeedback();
+      }
+
+      function mostrarFeedback() {
+        feedback.classList.add('visivel');
+        setTimeout(function() {
+          feedback.classList.remove('visivel');
+        }, 2500);
+      }
+    }
+
+    function abrirTeste() {
+      const url = document.getElementById('url-saida').value.trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function limparCampos() {
+      camposIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      atualizarUrl();
+    }
+
+    document.getElementById('baseUrl').addEventListener('input', atualizarUrl);
+    camposIds.forEach(function(id) {
+      document.getElementById(id).addEventListener('input', atualizarUrl);
+    });
+
+    carregarBaseUrlSalva();
+    atualizarUrl();
+  </script>
+</body>
+</html>

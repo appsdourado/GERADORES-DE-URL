@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de URL • Cardápio do Dia &amp; Combos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #092434 0%, #051621 55%, #030d14 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .container-gerador {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(155deg, rgba(11, 31, 45, 0.94) 0%, rgba(5, 17, 26, 0.98) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 26px;
+      padding: 36px 42px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .topo {
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .subtitulo {
+      font-size: 0.94rem;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .secao-bloco {
+      background: rgba(7, 23, 35, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.13);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .secao-titulo {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 14px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .col-full {
+      grid-column: 1 / -1;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(9, 29, 43, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .bloco-resultado {
+      margin-top: 22px;
+      background: rgba(7, 23, 35, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 20px;
+      padding: 18px 22px;
+    }
+
+    .resultado-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .resultado-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+
+    .url-saida {
+      width: 100%;
+      min-height: 86px;
+      background: rgba(9, 29, 43, 0.75);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #e0f2fe;
+      font-family: monospace;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copiar {
+      background: #38bdf8;
+      color: #04121a;
+    }
+
+    .btn-copiar:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-testar {
+      background: rgba(18, 62, 89, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #f8fafc;
+    }
+
+    .btn-testar:hover {
+      background: rgba(24, 80, 114, 0.95);
+    }
+
+    .btn-limpar {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      margin-left: auto;
+    }
+
+    .btn-limpar:hover {
+      background: rgba(148, 163, 184, 0.24);
+    }
+
+    .feedback-copia {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .feedback-copia.visivel {
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      .container-gerador {
+        padding: 24px 20px;
+      }
+      .grid-form {
+        grid-template-columns: 1fr;
+      }
+      .btn-limpar {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-gerador">
+    <div class="topo">
+      <div class="tag">Mídia Indoor • Cardápio &amp; Combos</div>
+      <h1>Gerador de URL • Cardápio do Dia &amp; Especiais</h1>
+      <p class="subtitulo">Configure sugestões do dia, combos promocionais, tira-gostos ou bebidas em destaque com preço e observações (rotação de 10s).</p>
+    </div>
+
+    <form id="form-gerador" onsubmit="return false;">
+      <div class="secao-bloco">
+        <div class="secao-titulo">1. Identificação do Estabelecimento &amp; Rodapé</div>
+        <div class="grid-form">
+          <div class="campo col-full">
+            <label for="baseUrl">URL Base da Página no Blogger</label>
+            <input type="url" id="baseUrl" value="https://SEU-BLOG.blogspot.com/p/cardapio-dia.html" placeholder="https://seublog.blogspot.com/p/cardapio-dia.html" />
+          </div>
+
+          <div class="campo">
+            <label for="local">Nome do Local / Unidade (local)</label>
+            <input type="text" id="local" placeholder="Ex: Espaço &amp; Cozinha do Dia" />
+          </div>
+
+          <div class="campo">
+            <label for="kicker">Subtítulo Superior (kicker)</label>
+            <input type="text" id="kicker" placeholder="Ex: CARDÁPIO DO DIA &amp; ESPECIAIS" />
+          </div>
+
+          <div class="campo col-full">
+            <label for="atendimento">Texto do Rodapé (atendimento)</label>
+            <input type="text" id="atendimento" placeholder="Ex: Peça diretamente no balcão ou com nossa equipe" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">2. Item 1 — Prato / Sugestão do Dia</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="c1Titulo">Nome do Prato (c1Titulo)</label>
+            <input type="text" id="c1Titulo" placeholder="Ex: Executivo Grelhado do Dia" />
+          </div>
+          <div class="campo">
+            <label for="c1Preco">Preço / Valor (c1Preco)</label>
+            <input type="text" id="c1Preco" placeholder="Ex: R$ 34,90" />
+          </div>
+          <div class="campo">
+            <label for="c1Obs">Observações (c1Obs)</label>
+            <input type="text" id="c1Obs" placeholder="Ex: Servido até 15h | Acompanha salada" />
+          </div>
+          <div class="campo">
+            <label for="c1Desc">Descrição Curta (c1Desc)</label>
+            <input type="text" id="c1Desc" placeholder="Ex: Corte grelhado com arroz, feijão e legumes" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">3. Item 2 — Combo Promocional</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="c2Titulo">Nome do Combo (c2Titulo)</label>
+            <input type="text" id="c2Titulo" placeholder="Ex: Combo Dupla da Casa" />
+          </div>
+          <div class="campo">
+            <label for="c2Preco">Preço do Combo (c2Preco)</label>
+            <input type="text" id="c2Preco" placeholder="Ex: R$ 59,90" />
+          </div>
+          <div class="campo">
+            <label for="c2Obs">Observações (c2Obs)</label>
+            <input type="text" id="c2Obs" placeholder="Ex: 2 burgers + fritas + 2 bebidas" />
+          </div>
+          <div class="campo">
+            <label for="c2Desc">Descrição Curta (c2Desc)</label>
+            <input type="text" id="c2Desc" placeholder="Ex: Promoção especial para compartilhar" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">4. Item 3 — Tira-Gosto em Destaque</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="c3Titulo">Nome do Tira-Gosto (c3Titulo)</label>
+            <input type="text" id="c3Titulo" placeholder="Ex: Tábua Mista de Petiscos" />
+          </div>
+          <div class="campo">
+            <label for="c3Preco">Preço (c3Preco)</label>
+            <input type="text" id="c3Preco" placeholder="Ex: R$ 44,00" />
+          </div>
+          <div class="campo">
+            <label for="c3Obs">Observações (c3Obs)</label>
+            <input type="text" id="c3Obs" placeholder="Ex: Serve até 3 pessoas | Com molhos" />
+          </div>
+          <div class="campo">
+            <label for="c3Desc">Descrição Curta (c3Desc)</label>
+            <input type="text" id="c3Desc" placeholder="Ex: Porção crocante preparada na hora" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">5. Item 4 — Bebida em Destaque</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="c4Titulo">Nome da Bebida (c4Titulo)</label>
+            <input type="text" id="c4Titulo" placeholder="Ex: Jarra de Suco Natural ou Drink" />
+          </div>
+          <div class="campo">
+            <label for="c4Preco">Preço (c4Preco)</label>
+            <input type="text" id="c4Preco" placeholder="Ex: R$ 18,50" />
+          </div>
+          <div class="campo">
+            <label for="c4Obs">Observações (c4Obs)</label>
+            <input type="text" id="c4Obs" placeholder="Ex: Bem gelada | Consulte sabores" />
+          </div>
+          <div class="campo">
+            <label for="c4Desc">Descrição Curta (c4Desc)</label>
+            <input type="text" id="c4Desc" placeholder="Ex: Ideal para acompanhar seu pedido" />
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-bloco">
+        <div class="secao-titulo">6. Item 5 — Sobremesa ou Especial Extra</div>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="c5Titulo">Nome do Item (c5Titulo)</label>
+            <input type="text" id="c5Titulo" placeholder="Ex: Brownie Quente com Sorvete" />
+          </div>
+          <div class="campo">
+            <label for="c5Preco">Preço (c5Preco)</label>
+            <input type="text" id="c5Preco" placeholder="Ex: R$ 22,00" />
+          </div>
+          <div class="campo">
+            <label for="c5Obs">Observações (c5Obs)</label>
+            <input type="text" id="c5Obs" placeholder="Ex: Porção individual | Estoque limitado" />
+          </div>
+          <div class="campo">
+            <label for="c5Desc">Descrição Curta (c5Desc)</label>
+            <input type="text" id="c5Desc" placeholder="Ex: Finalize sua refeição com esse destaque" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="bloco-resultado">
+      <div class="resultado-header">
+        <span class="resultado-label">URL Gerada</span>
+        <span class="feedback-copia" id="feedback-copia">URL copiada para a área de transferência!</span>
+      </div>
+      <textarea id="url-saida" class="url-saida" readonly="readonly"></textarea>
+      <div class="acoes">
+        <button type="button" class="btn-copiar" onclick="copiarUrl()">Copiar URL</button>
+        <button type="button" class="btn-testar" onclick="abrirTeste()">Abrir em Nova Aba</button>
+        <button type="button" class="btn-limpar" onclick="limparCampos()">Limpar Campos</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_BASE_URL = 'indoor_gerador_cardapio_dia_base_url_v1';
+    const camposIds = [
+      'local', 'kicker', 'atendimento',
+      'c1Titulo', 'c1Preco', 'c1Obs', 'c1Desc',
+      'c2Titulo', 'c2Preco', 'c2Obs', 'c2Desc',
+      'c3Titulo', 'c3Preco', 'c3Obs', 'c3Desc',
+      'c4Titulo', 'c4Preco', 'c4Obs', 'c4Desc',
+      'c5Titulo', 'c5Preco', 'c5Obs', 'c5Desc'
+    ];
+
+    function carregarBaseUrlSalva() {
+      try {
+        const salva = localStorage.getItem(STORAGE_BASE_URL);
+        if (salva) {
+          document.getElementById('baseUrl').value = salva;
+        }
+      } catch (e) {}
+    }
+
+    function atualizarUrl() {
+      const baseInput = document.getElementById('baseUrl').value.trim();
+      const baseLimpa = (baseInput || 'https://SEU-BLOG.blogspot.com/p/cardapio-dia.html').split('?')[0];
+
+      try {
+        if (baseInput) localStorage.setItem(STORAGE_BASE_URL, baseLimpa);
+      } catch (e) {}
+
+      const queryParts = [];
+      camposIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = el.value.trim();
+        if (val !== '') {
+          queryParts.push(encodeURIComponent(id) + '=' + encodeURIComponent(val));
+        }
+      });
+
+      const urlFinal = queryParts.length > 0
+        ? baseLimpa + '?' + queryParts.join('&')
+        : baseLimpa;
+
+      document.getElementById('url-saida').value = urlFinal;
+    }
+
+    function copiarUrl() {
+      const textarea = document.getElementById('url-saida');
+      const feedback = document.getElementById('feedback-copia');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textarea.value).then(mostrarFeedback).catch(function() {
+          document.execCommand('copy');
+          mostrarFeedback();
+        });
+      } else {
+        document.execCommand('copy');
+        mostrarFeedback();
+      }
+
+      function mostrarFeedback() {
+        feedback.classList.add('visivel');
+        setTimeout(function() {
+          feedback.classList.remove('visivel');
+        }, 2500);
+      }
+    }
+
+    function abrirTeste() {
+      const url = document.getElementById('url-saida').value.trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function limparCampos() {
+      camposIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      atualizarUrl();
+    }
+
+    document.getElementById('baseUrl').addEventListener('input', atualizarUrl);
+    camposIds.forEach(function(id) {
+      document.getElementById(id).addEventListener('input', atualizarUrl);
+    });
+
+    carregarBaseUrlSalva();
+    atualizarUrl();
+  </script>
+</body>
+</html>

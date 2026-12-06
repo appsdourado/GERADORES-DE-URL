@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador - Missão Instagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      background: #07090f;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .painel {
+      width: 100%;
+      max-width: 780px;
+      background: #0f172a;
+      border: 2px solid #fbbf24;
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 22px 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .campo-full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .btn-primario {
+      background: #fbbf24;
+      color: #07090f;
+    }
+    .btn-secundario {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+    .btn-verde {
+      background: #22c55e;
+      color: #07090f;
+    }
+    .resultado-box {
+      margin-top: 20px;
+      background: #111827;
+      border: 1px dashed #fbbf24;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .resultado-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+    .resultado-campo {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #07090f;
+      border: 1px solid #1e293b;
+      color: #4ade80;
+      font-family: Consolas, monospace;
+      font-size: 0.84rem;
+    }
+    .aviso {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4ade80;
+      min-height: 18px;
+    }
+    @media (max-width: 640px) {
+      .grade { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="painel">
+    <div class="kicker">GitHub Pages • Media Indoor</div>
+    <h1>Gerador - Missão Instagram</h1>
+
+    <form id="formInsta" action="https://seu-blog.blogspot.com/" method="GET" target="_blank" onsubmit="montarLinkInsta()">
+      <div class="grade">
+        <div class="campo campo-full">
+          <label for="urlBase">URL Base do Módulo no Blogger</label>
+          <input id="urlBase" type="text" value="https://seu-blog.blogspot.com/" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="cliente">Nome do Cliente / Anunciante</label>
+          <input id="cliente" name="cliente" type="text" value="Solo Material de Construção" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="perfil">Perfil do Instagram (@perfil)</label>
+          <input id="perfil" name="perfil" type="text" value="@solomaterial" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo campo-full">
+          <label for="urlpost">URL da Postagem no Instagram</label>
+          <input id="urlpost" name="urlpost" type="text" value="https://www.instagram.com/" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="chave">Palavra-Chave para Comentar</label>
+          <input id="chave" name="chave" type="text" value="SORTE" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="premio">Prêmio Valendo</label>
+          <input id="premio" name="premio" type="text" value="Vale-Compras R$ 100" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="titulo">Título na Tela</label>
+          <input id="titulo" name="titulo" type="text" value="Missão Instagram Premiada" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+
+        <div class="campo">
+          <label for="subtitulo">Subtítulo / Instrução</label>
+          <input id="subtitulo" name="subtitulo" type="text" value="Aponte a câmera para o QR Code, abra a postagem no Instagram e conclua as 3 tarefas!" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn-primario" type="button" onclick="montarLinkInsta()">Gerar URL</button>
+        <button class="btn-secundario" type="button" onclick="copiarLinkInsta()">Copiar URL</button>
+        <button class="btn-verde" type="submit">Abrir em Nova Aba</button>
+      </div>
+    </form>
+
+    <div class="resultado-box">
+      <div class="resultado-lbl">URL Base de Destino / URL Gerada para a TV Box</div>
+      <input class="resultado-campo" id="urlSaida" type="text" readonly onclick="this.select()" value="https://seu-blog.blogspot.com/?cliente=Solo%20Material%20de%20Constru%C3%A7%C3%A3o&perfil=%40solomaterial&urlpost=https%3A%2F%2Fwww.instagram.com%2F&chave=SORTE&premio=Vale-Compras%20R%24%20100&titulo=Miss%C3%A3o%20Instagram%20Premiada&subtitulo=Aponte%20a%20c%C3%A2mera%20para%20o%20QR%20Code%2C%20abra%20a%20postagem%20no%20Instagram%20e%20conclua%20as%203%20tarefas!" />
+      <div class="aviso" id="avisoStatus">Pronto para usar.</div>
+    </div>
+  </div>
+
+  <script>
+    function montarLinkInsta() {
+      var form = document.getElementById("formInsta");
+      var baseInput = document.getElementById("urlBase");
+      var saida = document.getElementById("urlSaida");
+      var aviso = document.getElementById("avisoStatus");
+
+      var base = (baseInput.value || "").trim() || "https://seu-blog.blogspot.com/";
+      form.action = base;
+
+      var sep = base.indexOf("?") === -1 ? "?" : "&";
+      var params = [];
+
+      var cliente = (document.getElementById("cliente").value || "").trim();
+      var perfil = (document.getElementById("perfil").value || "").trim();
+      if (perfil && perfil.charAt(0) !== "@") {
+        perfil = "@" + perfil;
+      }
+      var urlpost = (document.getElementById("urlpost").value || "").trim();
+      var chave = (document.getElementById("chave").value || "").trim().toUpperCase();
+      var premio = (document.getElementById("premio").value || "").trim();
+      var titulo = (document.getElementById("titulo").value || "").trim();
+      var subtitulo = (document.getElementById("subtitulo").value || "").trim();
+
+      if (cliente) params.push("cliente=" + encodeURIComponent(cliente));
+      if (perfil) params.push("perfil=" + encodeURIComponent(perfil));
+      if (urlpost) params.push("urlpost=" + encodeURIComponent(urlpost));
+      if (chave) params.push("chave=" + encodeURIComponent(chave));
+      if (premio) params.push("premio=" + encodeURIComponent(premio));
+      if (titulo) params.push("titulo=" + encodeURIComponent(titulo));
+      if (subtitulo) params.push("subtitulo=" + encodeURIComponent(subtitulo));
+
+      var urlFinal = base + sep + params.join("&");
+      saida.value = urlFinal;
+      aviso.textContent = "URL gerada com sucesso.";
+      return urlFinal;
+    }
+
+    function copiarLinkInsta() {
+      var urlFinal = montarLinkInsta();
+      var saida = document.getElementById("urlSaida");
+      var aviso = document.getElementById("avisoStatus");
+
+      saida.focus();
+      saida.select();
+
+      try {
+        document.execCommand("copy");
+        aviso.textContent = "URL copiada!";
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlFinal).then(function () {
+            aviso.textContent = "URL copiada!";
+          });
+        }
+      }
+    }
+
+    montarLinkInsta();
+  </script>
+</body>
+</html>

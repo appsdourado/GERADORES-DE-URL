@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador - Dado / Número da Sorte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      background: #07090f;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .painel {
+      width: 100%;
+      max-width: 780px;
+      background: #0f172a;
+      border: 2px solid #fbbf24;
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 22px 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .campo-full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .btn-primario {
+      background: #fbbf24;
+      color: #07090f;
+    }
+    .btn-secundario {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+    .btn-verde {
+      background: #22c55e;
+      color: #07090f;
+    }
+    .resultado-box {
+      margin-top: 20px;
+      background: #111827;
+      border: 1px dashed #fbbf24;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .resultado-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+    .resultado-campo {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #07090f;
+      border: 1px solid #1e293b;
+      color: #4ade80;
+      font-family: Consolas, monospace;
+      font-size: 0.84rem;
+    }
+    .aviso {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4ade80;
+      min-height: 18px;
+    }
+    @media (max-width: 640px) {
+      .grade { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="painel">
+    <div class="kicker">GitHub Pages • Media Indoor</div>
+    <h1>Gerador - Dado / Número da Sorte</h1>
+
+    <form id="formDado" action="https://seu-blog.blogspot.com/" method="GET" target="_blank" onsubmit="montarLinkDado()">
+      <div class="grade">
+        <div class="campo campo-full">
+          <label for="urlBase">URL Base do Módulo no Blogger</label>
+          <input id="urlBase" type="text" value="https://seu-blog.blogspot.com/" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="cliente">Nome do Cliente / Anunciante</label>
+          <input id="cliente" name="cliente" type="text" value="Solo Material de Construção" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="fone">WhatsApp (DDI + DDD + Número)</label>
+          <input id="fone" name="fone" type="text" value="5527999999999" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="chave">Palavra-Chave Base</label>
+          <input id="chave" name="chave" type="text" value="DADO" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="numeros">Números (separe por barra /)</label>
+          <input id="numeros" name="numeros" type="text" value="1/2/3/4/5/6" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo campo-full">
+          <label for="premio">Prêmios (separe por barra /)</label>
+          <input id="premio" name="premio" type="text" value="Vale-Compras R$ 100/Kit Churrasco Completo/Copo Térmico Inox" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="titulo">Título na Tela</label>
+          <input id="titulo" name="titulo" type="text" value="Dado / Número da Sorte" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+
+        <div class="campo">
+          <label for="subtitulo">Subtítulo / Instrução</label>
+          <input id="subtitulo" name="subtitulo" type="text" value="Aponte a câmera, envie a palavra-chave no WhatsApp e resgate o prêmio!" oninput="montarLinkDado()" onchange="montarLinkDado()" />
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn-primario" type="button" onclick="montarLinkDado()">Gerar URL</button>
+        <button class="btn-secundario" type="button" onclick="copiarLinkDado()">Copiar URL</button>
+        <button class="btn-verde" type="submit">Abrir em Nova Aba</button>
+      </div>
+    </form>
+
+    <div class="resultado-box">
+      <div class="resultado-lbl">URL Base de Destino / URL Gerada para a TV Box</div>
+      <input class="resultado-campo" id="urlSaida" type="text" readonly onclick="this.select()" value="https://seu-blog.blogspot.com/?cliente=Solo%20Material%20de%20Constru%C3%A7%C3%A3o&fone=5527999999999&chave=DADO&numeros=1%2F2%2F3%2F4%2F5%2F6&premio=Vale-Compras%20R%24%20100%2FKit%20Churrasco%20Completo%2FCopo%20T%C3%A9rmico%20Inox&titulo=Dado%20%2F%20N%C3%BAmero%20da%20Sorte&subtitulo=Aponte%20a%20c%C3%A2mera%2C%20envie%20a%20palavra-chave%20no%20WhatsApp%20e%20resgate%20o%20pr%C3%AAmio!" />
+      <div class="aviso" id="avisoStatus">Pronto para usar.</div>
+    </div>
+  </div>
+
+  <script>
+    function montarLinkDado() {
+      var form = document.getElementById("formDado");
+      var baseInput = document.getElementById("urlBase");
+      var saida = document.getElementById("urlSaida");
+      var aviso = document.getElementById("avisoStatus");
+
+      var base = (baseInput.value || "").trim() || "https://seu-blog.blogspot.com/";
+      form.action = base;
+
+      var sep = base.indexOf("?") === -1 ? "?" : "&";
+      var params = [];
+
+      var cliente = (document.getElementById("cliente").value || "").trim();
+      var fone = (document.getElementById("fone").value || "").replace(/[^0-9]/g, "");
+      var chave = (document.getElementById("chave").value || "").trim().toUpperCase();
+      var numeros = (document.getElementById("numeros").value || "").trim();
+      var premio = (document.getElementById("premio").value || "").trim();
+      var titulo = (document.getElementById("titulo").value || "").trim();
+      var subtitulo = (document.getElementById("subtitulo").value || "").trim();
+
+      if (cliente) params.push("cliente=" + encodeURIComponent(cliente));
+      if (fone) params.push("fone=" + encodeURIComponent(fone));
+      if (chave) params.push("chave=" + encodeURIComponent(chave));
+      if (numeros) params.push("numeros=" + encodeURIComponent(numeros));
+      if (premio) params.push("premio=" + encodeURIComponent(premio));
+      if (titulo) params.push("titulo=" + encodeURIComponent(titulo));
+      if (subtitulo) params.push("subtitulo=" + encodeURIComponent(subtitulo));
+
+      var urlFinal = base + sep + params.join("&");
+      saida.value = urlFinal;
+      aviso.textContent = "URL gerada com sucesso.";
+      return urlFinal;
+    }
+
+    function copiarLinkDado() {
+      var urlFinal = montarLinkDado();
+      var saida = document.getElementById("urlSaida");
+      var aviso = document.getElementById("avisoStatus");
+
+      saida.focus();
+      saida.select();
+
+      try {
+        document.execCommand("copy");
+        aviso.textContent = "URL copiada!";
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlFinal).then(function () {
+            aviso.textContent = "URL copiada!";
+          });
+        }
+      }
+    }
+
+    montarLinkDado();
+  </script>
+</body>
+</html>

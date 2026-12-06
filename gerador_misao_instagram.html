@@ -147,11 +147,11 @@
     <div class="kicker">GitHub Pages • Media Indoor</div>
     <h1>Gerador - Missão Instagram</h1>
 
-    <form id="formInsta" action="https://seu-blog.blogspot.com/" method="GET" target="_blank" onsubmit="montarLinkInsta()">
+    <form id="formInsta" action="https://premiacoesmissaoinstagram.blogspot.com/" method="GET" target="_blank" onsubmit="montarLinkInsta()">
       <div class="grade">
         <div class="campo campo-full">
           <label for="urlBase">URL Base do Módulo no Blogger</label>
-          <input id="urlBase" type="text" value="https://seu-blog.blogspot.com/" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
+          <input id="urlBase" type="text" value="https://premiacoesmissaoinstagram.blogspot.com/" oninput="montarLinkInsta()" onchange="montarLinkInsta()" />
         </div>
 
         <div class="campo">
@@ -199,7 +199,7 @@
 
     <div class="resultado-box">
       <div class="resultado-lbl">URL Base de Destino / URL Gerada para a TV Box</div>
-      <input class="resultado-campo" id="urlSaida" type="text" readonly onclick="this.select()" value="https://seu-blog.blogspot.com/?cliente=Solo%20Material%20de%20Constru%C3%A7%C3%A3o&perfil=%40solomaterial&urlpost=https%3A%2F%2Fwww.instagram.com%2F&chave=SORTE&premio=Vale-Compras%20R%24%20100&titulo=Miss%C3%A3o%20Instagram%20Premiada&subtitulo=Aponte%20a%20c%C3%A2mera%20para%20o%20QR%20Code%2C%20abra%20a%20postagem%20no%20Instagram%20e%20conclua%20as%203%20tarefas!" />
+      <input class="resultado-campo" id="urlSaida" type="text" readonly onclick="this.select()" value="https://premiacoesmissaoinstagram.blogspot.com/?cliente=Solo%20Material%20de%20Constru%C3%A7%C3%A3o&perfil=%40solomaterial&urlpost=https%3A%2F%2Fwww.instagram.com%2F&chave=SORTE&premio=Vale-Compras%20R%24%20100&titulo=Miss%C3%A3o%20Instagram%20Premiada&subtitulo=Aponte%20a%20c%C3%A2mera%20para%20o%20QR%20Code%2C%20abra%20a%20postagem%20no%20Instagram%20e%20conclua%20as%203%20tarefas!" />
       <div class="aviso" id="avisoStatus">Pronto para usar.</div>
     </div>
   </div>
@@ -211,7 +211,7 @@
       var saida = document.getElementById("urlSaida");
       var aviso = document.getElementById("avisoStatus");
 
-      var base = (baseInput.value || "").trim() || "https://seu-blog.blogspot.com/";
+      var base = (baseInput.value || "").trim() || "https://premiacoesmissaoinstagram.blogspot.com/";
       form.action = base;
 
       var sep = base.indexOf("?") === -1 ? "?" : "&";

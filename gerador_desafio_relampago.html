@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de URL - Desafio Relâmpago</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #07090f;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #ffffff;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    .gerador-wrap {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 28px 32px;
+      background: #0f172a;
+      border: 1px solid #fbbf24;
+      border-radius: 22px;
+    }
+
+    .gerador-marca {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .gerador-titulo {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+
+    .gerador-desc {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      margin: 0 0 22px 0;
+    }
+
+    .gerador-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo-grupo.full {
+      grid-column: 1 / -1;
+    }
+
+    .campo-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .campo-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #07090f;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .campo-input:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    .resultado-box {
+      background: #111827;
+      border: 1px dashed #fbbf24;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .resultado-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #4ade80;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .resultado-url {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #07090f;
+      color: #fef08a;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .acoes-linha {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-acao {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primario {
+      background: #fbbf24;
+      color: #07090f;
+    }
+
+    .btn-secundario {
+      background: #22c55e;
+      color: #07090f;
+    }
+
+    .btn-neutro {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+
+    .msg-copiado {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    @media (max-width: 720px) {
+      .gerador-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gerador-wrap">
+    <div class="gerador-marca">Mídia Indoor • Gerador de Parâmetros</div>
+    <h1 class="gerador-titulo">Gerador de URL - Desafio Relâmpago</h1>
+    <p class="gerador-desc">Preencha os dados do anunciante e da rodada para gerar o link pronto para TV Box ou navegador.</p>
+
+    <div class="gerador-grid">
+      <div class="campo-grupo full">
+        <label class="campo-label" for="inp-url-base">URL Base do Módulo no Blogger</label>
+        <input class="campo-input" id="inp-url-base" type="text" value="https://premiacoesdesafiorelampago.blogspot.com/" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-cliente">Nome do Cliente (cliente)</label>
+        <input class="campo-input" id="inp-cliente" type="text" value="Solo Material de Construção" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-fone">WhatsApp com DDI e DDD (fone)</label>
+        <input class="campo-input" id="inp-fone" type="text" value="5527999999999" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-chave">Palavra-Chave (chave)</label>
+        <input class="campo-input" id="inp-chave" type="text" value="RELAMPAGO10" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-segundos">Duração em Segundos (segundos)</label>
+        <input class="campo-input" id="inp-segundos" type="number" value="60" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-premio">Prêmio da Rodada (premio)</label>
+        <input class="campo-input" id="inp-premio" type="text" value="Vale-Compras R$ 100" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inp-titulo">Título Principal (titulo)</label>
+        <input class="campo-input" id="inp-titulo" type="text" value="Desafio Relâmpago" />
+      </div>
+
+      <div class="campo-grupo full">
+        <label class="campo-label" for="inp-desafio">Texto do Desafio (desafio)</label>
+        <input class="campo-input" id="inp-desafio" type="text" value="Escaneie o QR Code e envie a palavra-chave antes do tempo zerar!" />
+      </div>
+
+      <div class="campo-grupo full">
+        <label class="campo-label" for="inp-subtitulo">Subtítulo / Regra (subtitulo)</label>
+        <input class="campo-input" id="inp-subtitulo" type="text" value="Válido enquanto esta rodada estiver no ar na tela." />
+      </div>
+    </div>
+
+    <div class="resultado-box">
+      <div class="resultado-label">URL Gerada Pronta para Uso</div>
+      <textarea class="resultado-url" id="txt-url-gerada" readonly></textarea>
+    </div>
+
+    <div class="acoes-linha">
+      <button class="btn-acao btn-primario" id="btn-copiar-url" type="button">Copiar URL</button>
+      <a class="btn-acao btn-secundario" href="#" id="btn-abrir-url" rel="noopener noreferrer" target="_blank">Abrir em Nova Aba</a>
+      <button class="btn-acao btn-neutro" id="btn-limpar-campos" type="button">Restaurar Padrão</button>
+      <span class="msg-copiado" id="txt-feedback-copia"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PADRAO = {
+        urlBase: "https://premiacoesdesafiorelampago.blogspot.com/",
+        cliente: "Solo Material de Construção",
+        fone: "5527999999999",
+        chave: "RELAMPAGO10",
+        segundos: "60",
+        premio: "Vale-Compras R$ 100",
+        titulo: "Desafio Relâmpago",
+        desafio: "Escaneie o QR Code e envie a palavra-chave antes do tempo zerar!",
+        subtitulo: "Válido enquanto esta rodada estiver no ar na tela."
+      };
+
+      const campos = {
+        urlBase: document.getElementById("inp-url-base"),
+        cliente: document.getElementById("inp-cliente"),
+        fone: document.getElementById("inp-fone"),
+        chave: document.getElementById("inp-chave"),
+        segundos: document.getElementById("inp-segundos"),
+        premio: document.getElementById("inp-premio"),
+        titulo: document.getElementById("inp-titulo"),
+        desafio: document.getElementById("inp-desafio"),
+        subtitulo: document.getElementById("inp-subtitulo")
+      };
+
+      const elResultado = document.getElementById("txt-url-gerada");
+      const elAbrir = document.getElementById("btn-abrir-url");
+      const elCopiar = document.getElementById("btn-copiar-url");
+      const elLimpar = document.getElementById("btn-limpar-campos");
+      const elFeedback = document.getElementById("txt-feedback-copia");
+
+      function valorLimpo(el) {
+        return el && typeof el.value === "string" ? el.value.trim() : "";
+      }
+
+      function montarUrl() {
+        const baseRaw = valorLimpo(campos.urlBase) || PADRAO.urlBase;
+        const baseLimpa = baseRaw.split("?")[0];
+        const params = new URLSearchParams();
+
+        const pares = [
+          ["cliente", valorLimpo(campos.cliente)],
+          ["fone", valorLimpo(campos.fone).replace(/\D/g, "")],
+          ["chave", valorLimpo(campos.chave).toUpperCase()],
+          ["titulo", valorLimpo(campos.titulo)],
+          ["premio", valorLimpo(campos.premio)],
+          ["desafio", valorLimpo(campos.desafio)],
+          ["subtitulo", valorLimpo(campos.subtitulo)],
+          ["segundos", valorLimpo(campos.segundos)]
+        ];
+
+        pares.forEach(function (par) {
+          if (par[1]) {
+            params.set(par[0], par[1]);
+          }
+        });
+
+        const queryStr = params.toString();
+        const urlFinal = queryStr ? (baseLimpa + "?" + queryStr) : baseLimpa;
+
+        if (elResultado) elResultado.value = urlFinal;
+        if (elAbrir) elAbrir.href = urlFinal;
+      }
+
+      Object.keys(campos).forEach(function (chave) {
+        const el = campos[chave];
+        if (el) {
+          el.addEventListener("input", montarUrl);
+          el.addEventListener("change", montarUrl);
+        }
+      });
+
+      if (elCopiar) {
+        elCopiar.addEventListener("click", async function () {
+          if (!elResultado || !elResultado.value) return;
+          montarUrl();
+          elResultado.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(elResultado.value);
+            } else {
+              document.execCommand("copy");
+            }
+            if (elFeedback) elFeedback.textContent = "URL copiada!";
+          } catch (e) {
+            document.execCommand("copy");
+            if (elFeedback) elFeedback.textContent = "URL selecionada para copiar.";
+          }
+        });
+      }
+
+      if (elLimpar) {
+        elLimpar.addEventListener("click", function () {
+          Object.keys(PADRAO).forEach(function (k) {
+            if (campos[k]) campos[k].value = PADRAO[k];
+          });
+          if (elFeedback) elFeedback.textContent = "";
+          montarUrl();
+        });
+      }
+
+      montarUrl();
+    })();
+  </script>
+</body>
+</html>

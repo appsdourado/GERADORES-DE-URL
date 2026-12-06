@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de URL • Roleta Premiada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #07090f;
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .wrap-gerador {
+      min-height: 100vh;
+      padding: 32px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.09), transparent 42%),
+        linear-gradient(160deg, #07090f 0%, #04050a 100%);
+    }
+
+    .painel-gerador {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.96) 0%, rgba(7, 10, 18, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 26px;
+      padding: 32px 34px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .tag-topo {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .sub-topo {
+      margin: 0 0 22px 0;
+      font-size: 0.92rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .campo {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+      margin-bottom: 7px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #fbbf24;
+    }
+
+    .box-premios {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .box-premios-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .box-premios-titulo {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #4ade80;
+    }
+
+    .btn-auto-codigos {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-auto-codigos:hover {
+      background: rgba(251, 191, 36, 0.26);
+    }
+
+    .linha-premio {
+      display: grid;
+      grid-template-columns: 42px 1.2fr 0.8fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .linha-premio:last-child {
+      margin-bottom: 0;
+    }
+
+    .num-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .resultado-box {
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .url-saida {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #090d16;
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-acao,
+    .btn-link {
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-copiar {
+      background: #fbbf24;
+      color: #07090f;
+    }
+
+    .btn-abrir {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-reset {
+      background: rgba(51, 65, 85, 0.85);
+      color: #f8fafc;
+    }
+
+    .aviso-copiado {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .linha-premio {
+        grid-template-columns: 36px 1fr;
+      }
+      .linha-premio .input-codigo-premio {
+        grid-column: 1 / -1;
+      }
+      .painel-gerador {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap-gerador">
+    <div class="painel-gerador">
+      <div class="tag-topo">Mídia Indoor • Roleta Premiada</div>
+      <h1>Gerador de URL • Roleta Premiada</h1>
+      <p class="sub-topo">
+        Configure o cliente, o WhatsApp, cada prêmio da roleta e a palavra-chave individual de cada prêmio para gerar o link pronto da TV Box.
+      </p>
+
+      <div class="campo">
+        <label for="urlBase">URL base da Roleta Premiada</label>
+        <input type="text" id="urlBase" value="https://premiacoesroletapremiadaaovivo.blogspot.com/" placeholder="https://seupainel.blogspot.com/" />
+      </div>
+
+      <div class="grid-3">
+        <div class="campo">
+          <label for="nomeCliente">Nome do Cliente</label>
+          <input type="text" id="nomeCliente" value="Solo Material de Construção" placeholder="Ex.: Solo Material de Construção" />
+        </div>
+
+        <div class="campo">
+          <label for="whatsappNumero">WhatsApp (DDI + DDD + Número)</label>
+          <input type="text" id="whatsappNumero" value="5527999999999" placeholder="Ex.: 5527999999999" />
+        </div>
+
+        <div class="campo">
+          <label for="prefixoChave">Prefixo / Palavra-Chave Base</label>
+          <input type="text" id="prefixoChave" value="ROLETA" placeholder="Ex.: ROLETA ou SOLO" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="campo">
+          <label for="tituloPainel">Título do Painel</label>
+          <input type="text" id="tituloPainel" value="Roleta Premiada ao Vivo" placeholder="Título exibido no topo" />
+        </div>
+
+        <div class="campo">
+          <label for="subtituloPainel">Chamada após a Parada</label>
+          <input type="text" id="subtituloPainel" value="Aponte a câmera, envie a palavra-chave no WhatsApp e concorra agora!" placeholder="Texto de instrução" />
+        </div>
+      </div>
+
+      <div class="box-premios">
+        <div class="box-premios-topo">
+          <div class="box-premios-titulo">Prêmios e Palavra-Chave de Cada Prêmio</div>
+          <button type="button" class="btn-auto-codigos" id="btnGerarCodigos">Gerar Chaves Automáticas</button>
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#1</div>
+          <input type="text" id="premio1" value="Kit Churrasco" placeholder="Nome do prêmio 1" />
+          <input type="text" class="input-codigo-premio" id="codigo1" value="CHURRAS10" placeholder="Palavra-chave 1" />
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#2</div>
+          <input type="text" id="premio2" value="Copo Térmico" placeholder="Nome do prêmio 2" />
+          <input type="text" class="input-codigo-premio" id="codigo2" value="COPO20" placeholder="Palavra-chave 2" />
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#3</div>
+          <input type="text" id="premio3" value="Vale-Compras R$ 100" placeholder="Nome do prêmio 3" />
+          <input type="text" class="input-codigo-premio" id="codigo3" value="VALE100" placeholder="Palavra-chave 3" />
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#4</div>
+          <input type="text" id="premio4" value="Caixa Térmica" placeholder="Nome do prêmio 4" />
+          <input type="text" class="input-codigo-premio" id="codigo4" value="CAIXA30" placeholder="Palavra-chave 4" />
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#5</div>
+          <input type="text" id="premio5" value="Brinde Exclusivo" placeholder="Nome do prêmio 5" />
+          <input type="text" class="input-codigo-premio" id="codigo5" value="BRINDE40" placeholder="Palavra-chave 5" />
+        </div>
+
+        <div class="linha-premio">
+          <div class="num-slot">#6</div>
+          <input type="text" id="premio6" value="Desconto Especial" placeholder="Nome do prêmio 6" />
+          <input type="text" class="input-codigo-premio" id="codigo6" value="VIP50" placeholder="Palavra-chave 6" />
+        </div>
+      </div>
+
+      <div class="resultado-box">
+        <label for="urlGerada">URL Gerada Pronta para o Cliente / TV Box</label>
+        <div class="url-saida" id="urlGerada"></div>
+        <div class="acoes">
+          <button type="button" class="btn-acao btn-copiar" id="btnCopiar">Copiar URL</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link btn-abrir" id="btnAbrirUrl">Abrir Painel da Roleta</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link btn-wa" id="btnTestarWa">Testar Link WhatsApp</a>
+          <button type="button" class="btn-acao btn-reset" id="btnReset">Restaurar Padrão</button>
+          <span class="aviso-copiado" id="avisoCopiado"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PADRAO = {
+        urlBase: 'https://premiacoesvotopremiado.blogspot.com/',
+        nomeCliente: 'Solo Material de Construção',
+        whatsappNumero: '5527999999999',
+        prefixoChave: 'ROLETA',
+        tituloPainel: 'Roleta Premiada ao Vivo',
+        subtituloPainel: 'Aponte a câmera, envie a palavra-chave no WhatsApp e concorra agora!',
+        itens: [
+          { premio: 'Kit Churrasco', codigo: 'CHURRAS10' },
+          { premio: 'Copo Térmico', codigo: 'COPO20' },
+          { premio: 'Vale-Compras R$ 100', codigo: 'VALE100' },
+          { premio: 'Caixa Térmica', codigo: 'CAIXA30' },
+          { premio: 'Brinde Exclusivo', codigo: 'BRINDE40' },
+          { premio: 'Desconto Especial', codigo: 'VIP50' }
+        ]
+      };
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function limparFone(v) {
+        return String(v || '').replace(/\D/g, '');
+      }
+
+      function normalizarCodigo(v) {
+        return String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+      }
+
+      function copiarFallback(texto, onSuccess) {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          if (typeof onSuccess === 'function') onSuccess();
+        } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      function coletarItens() {
+        const prefixo = normalizarCodigo(el('prefixoChave').value) || 'ROLETA';
+        const resultado = [];
+
+        for (let i = 1; i <= 6; i++) {
+          const premio = (el('premio' + i).value || '').trim();
+          if (!premio) continue;
+
+          let codigo = normalizarCodigo(el('codigo' + i).value);
+          if (!codigo) {
+            codigo = prefixo + i;
+          }
+          resultado.push({ premio: premio, codigo: codigo });
+        }
+        return resultado;
+      }
+
+      function gerarCodigosAutomaticos() {
+        const prefixo = normalizarCodigo(el('prefixoChave').value) || 'ROLETA';
+        for (let i = 1; i <= 6; i++) {
+          const premio = (el('premio' + i).value || '').trim();
+          if (premio) {
+            el('codigo' + i).value = prefixo + (i * 10);
+          } else {
+            el('codigo' + i).value = '';
+          }
+        }
+        gerarUrl();
+      }
+
+      function gerarUrl() {
+        let base = (el('urlBase').value || '').trim();
+        if (!base) base = PADRAO.urlBase;
+        if (!/^https?:\/\//i.test(base)) {
+          base = 'https://' + base;
+        }
+
+        const semHash = base.split('#')[0];
+        const separador = semHash.indexOf('?') === -1 ? '?' : '&';
+        const params = new URLSearchParams();
+
+        const cliente = (el('nomeCliente').value || '').trim();
+        const fone = limparFone(el('whatsappNumero').value);
+        const prefixo = normalizarCodigo(el('prefixoChave').value);
+        const titulo = (el('tituloPainel').value || '').trim();
+        const subtitulo = (el('subtituloPainel').value || '').trim();
+        const itens = coletarItens();
+
+        if (cliente) params.set('cliente', cliente);
+        if (fone) params.set('fone', fone);
+        if (prefixo) params.set('chave', prefixo);
+        if (titulo) params.set('titulo', titulo);
+        if (subtitulo) params.set('subtitulo', subtitulo);
+
+        if (itens.length > 0) {
+          params.set('premios', itens.map(function (x) { return x.premio; }).join('|'));
+          params.set('codigos', itens.map(function (x) { return x.codigo; }).join('|'));
+        }
+
+        const urlFinal = semHash + separador + params.toString();
+        el('urlGerada').textContent = urlFinal;
+        el('btnAbrirUrl').href = urlFinal;
+
+        const numeroWa = fone || '5527999999999';
+        const primeiro = itens[0] || { premio: 'Prêmio', codigo: (prefixo || 'ROLETA') + '1' };
+        const msgWa = 'Olá! Quero participar da Roleta Premiada - ' +
+          (cliente || 'Cliente') +
+          ' | Prêmio: ' + primeiro.premio +
+          ' | Palavra-chave: ' + primeiro.codigo;
+
+        el('btnTestarWa').href = 'https://wa.me/' + numeroWa + '?text=' + encodeURIComponent(msgWa);
+      }
+
+      function restaurarPadrao() {
+        el('urlBase').value = PADRAO.urlBase;
+        el('nomeCliente').value = PADRAO.nomeCliente;
+        el('whatsappNumero').value = PADRAO.whatsappNumero;
+        el('prefixoChave').value = PADRAO.prefixoChave;
+        el('tituloPainel').value = PADRAO.tituloPainel;
+        el('subtituloPainel').value = PADRAO.subtituloPainel;
+
+        for (let i = 1; i <= 6; i++) {
+          el('premio' + i).value = PADRAO.itens[i - 1].premio;
+          el('codigo' + i).value = PADRAO.itens[i - 1].codigo;
+        }
+        el('avisoCopiado').textContent = '';
+        gerarUrl();
+      }
+
+      document.querySelectorAll('input').forEach(function (inp) {
+        inp.addEventListener('input', gerarUrl);
+        inp.addEventListener('change', gerarUrl);
+      });
+
+      el('btnGerarCodigos').addEventListener('click', gerarCodigosAutomaticos);
+      el('btnReset').addEventListener('click', restaurarPadrao);
+
+      el('btnCopiar').addEventListener('click', function () {
+        const texto = el('urlGerada').textContent || '';
+        if (!texto) return;
+
+        const ok = function () {
+          el('avisoCopiado').textContent = 'URL copiada para a área de transferência.';
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(ok).catch(function () {
+            copiarFallback(texto, ok);
+          });
+        } else {
+          copiarFallback(texto, ok);
+        }
+      });
+
+      gerarUrl();
+    })();
+  </script>
+</body>
+</html>
